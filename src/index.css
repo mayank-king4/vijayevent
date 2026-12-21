@@ -10,8 +10,16 @@
   --ve-body-font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -19,7 +27,14 @@ body {
   color: var(--ve-text);
   font-family: var(--ve-body-font);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+  margin: 0;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
 }
 
 .font-display {

@@ -10,18 +10,18 @@ export default function SectionRenderer({ section, services = [], gallery = [], 
     case 'hero': {
       return (
         <section className="relative bg-[#141416] text-[#FAF7F2] overflow-hidden border-b border-[#2C2925]">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6 z-10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-5 sm:space-y-6 z-10">
               {c.eyebrow && (
-                <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-[var(--ve-accent)] border-b border-[var(--ve-accent)]/40 pb-1.5">
-                  <Sparkles className="w-3.5 h-3.5" />
+                <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] sm:tracking-[0.26em] text-[var(--ve-accent)] border-b border-[var(--ve-accent)]/40 pb-1.5">
+                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
                   <span>{c.eyebrow}</span>
                 </div>
               )}
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] tracking-tight text-[#FAF7F2]">
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.1] tracking-tight text-[#FAF7F2]">
                 {section.title}
               </h1>
-              <p className="text-lg sm:text-xl text-[#D6CFC3] font-normal leading-relaxed">
+              <p className="text-base sm:text-xl text-[#D6CFC3] font-normal leading-relaxed">
                 {section.subtitle}
               </p>
               {c.intro && (
@@ -29,10 +29,10 @@ export default function SectionRenderer({ section, services = [], gallery = [], 
                   {c.intro}
                 </p>
               )}
-              <div className="pt-2 flex flex-wrap items-center gap-4">
+              <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                 <Link
                   to={c.primaryBtnLink || '/services'}
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[var(--ve-accent)] text-[#141416] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#DEC073] transition-colors"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 bg-[var(--ve-accent)] text-[#141416] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#DEC073] transition-colors"
                 >
                   <span>{c.primaryBtnLabel || 'Explore Services'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -41,7 +41,7 @@ export default function SectionRenderer({ section, services = [], gallery = [], 
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 border border-[#47423B] text-[#FAF7F2] hover:border-[var(--ve-accent)] hover:text-[var(--ve-accent)] text-xs font-semibold uppercase tracking-[0.16em] transition-colors"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 border border-[#47423B] text-[#FAF7F2] hover:border-[var(--ve-accent)] hover:text-[var(--ve-accent)] text-xs font-semibold uppercase tracking-[0.16em] transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>{c.whatsappBtnLabel || 'WhatsApp Enquiry'}</span>
@@ -104,7 +104,7 @@ export default function SectionRenderer({ section, services = [], gallery = [], 
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
               {list.map((svc, idx) => (
                 <article key={svc.id} className="bg-[var(--ve-surface)] border border-[#E5DFD3] flex flex-col group">
                   <div className="aspect-[4/3] overflow-hidden bg-[#1B1A18] relative">

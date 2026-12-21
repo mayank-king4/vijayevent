@@ -127,36 +127,38 @@ export default function AdminLayout({ admin, onLogout, children }) {
       )}
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-14 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
-          <div className="flex items-center gap-3">
+        <header className="h-14 bg-white border-b border-slate-200 px-3 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-30">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-1.5 border border-slate-200 rounded"
+              className="lg:hidden p-1.5 border border-slate-200 rounded shrink-0"
               aria-label="Open admin menu"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Production CMS & Operations
+            <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">
+              Production CMS
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               to="/?preview=1"
               target="_blank"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-slate-300 hover:border-slate-900 rounded"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium border border-slate-300 hover:border-slate-900 rounded"
             >
-              <span>Preview Drafts</span>
+              <span className="hidden sm:inline">Preview Drafts</span>
+              <span className="sm:hidden">Preview</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </Link>
             <Link
               to="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-900 text-white rounded hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium bg-slate-900 text-white rounded hover:bg-slate-800"
             >
-              <span>Public Site</span>
+              <span className="hidden sm:inline">Public Site</span>
+              <span className="sm:hidden">Site</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </Link>
           </div>

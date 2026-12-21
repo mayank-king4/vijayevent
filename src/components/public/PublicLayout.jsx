@@ -24,21 +24,21 @@ export default function PublicLayout({ children }) {
       )}
 
       <header className="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E5DFD3]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
-          <Link to="/" className="flex items-center gap-3 shrink-0 group">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-6">
+          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
             {header.logoUrl ? (
-              <img src={header.logoUrl} alt={header.brandName || 'VIJAY EVENT'} className="h-11 w-auto object-contain" />
+              <img src={header.logoUrl} alt={header.brandName || 'VIJAY EVENT'} className="h-9 sm:h-11 w-auto object-contain shrink-0" />
             ) : (
-              <div className="w-10 h-10 border border-[var(--ve-accent)] flex items-center justify-center bg-[#18181B] text-[var(--ve-accent)] font-display text-lg font-semibold tracking-wider">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 border border-[var(--ve-accent)] flex items-center justify-center bg-[#18181B] text-[var(--ve-accent)] font-display text-base sm:text-lg font-semibold tracking-wider shrink-0">
                 VE
               </div>
             )}
-            <div>
-              <div className="font-display text-xl sm:text-2xl font-semibold tracking-[0.14em] text-[#18181B] leading-none">
+            <div className="min-w-0">
+              <div className="font-display text-lg sm:text-2xl font-semibold tracking-[0.12em] sm:tracking-[0.14em] text-[#18181B] leading-none truncate">
                 {header.brandName || 'VIJAY EVENT'}
               </div>
               {header.tagline && (
-                <div className="text-[11px] uppercase tracking-[0.2em] text-[#6E675C] mt-1">
+                <div className="text-[9px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#6E675C] mt-1 truncate">
                   {header.tagline}
                 </div>
               )}

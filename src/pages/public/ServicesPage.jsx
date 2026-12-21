@@ -55,10 +55,10 @@ export default function ServicesPage() {
                   </span>
                 </div>
 
-                <div className="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-between space-y-6">
+                <div className="lg:col-span-7 p-5 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-4">
-                      <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#18181B]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+                      <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#18181B]">
                         {svc.name}
                       </h2>
                       <span className="text-[11px] uppercase tracking-[0.18em] px-2.5 py-1 bg-[#F2ECE1] text-[#6E5520] font-semibold shrink-0">
