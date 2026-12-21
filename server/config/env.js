@@ -15,8 +15,9 @@ export const env = {
   DB_PATH: path.resolve(ROOT_DIR, process.env.DB_PATH || './data/vijay_event.db'),
   UPLOAD_DIR: path.resolve(ROOT_DIR, process.env.UPLOAD_DIR || './uploads'),
   ROOT_DIR,
-  DEFAULT_ADMIN_EMAIL: process.env.DEFAULT_ADMIN_EMAIL || 'admin@vijayevent.in',
+  DEFAULT_ADMIN_EMAIL: process.env.DEFAULT_ADMIN_EMAIL || 'mayankyadav637841@gmail.com',
   DEFAULT_ADMIN_USERNAME: process.env.DEFAULT_ADMIN_USERNAME || 'vijayadmin',
+  DEFAULT_ADMIN_MOBILE: process.env.DEFAULT_ADMIN_MOBILE || '9587300527',
   DEFAULT_ADMIN_PASSWORD: process.env.DEFAULT_ADMIN_PASSWORD || 'VijayEvent@2026!',
   SITE_URL: process.env.SITE_URL || 'http://localhost:3000'
 };

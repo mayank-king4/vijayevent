@@ -84,10 +84,11 @@ router.post('/forgot-password', authLimiter, (req, res) => {
 
   const normalizedEmail = lookup.toLowerCase();
   const normalizedPhone = lookup.replace(/[^\d+]/g, '');
+  const shortPhone = normalizedPhone.replace(/^\+?91/, '');
 
   const admin = queryOne(
-    "SELECT id, username, email, mobile_number FROM admin_users WHERE LOWER(email) = ? OR (mobile_number != '' AND mobile_number = ?)",
-    [normalizedEmail, normalizedPhone || lookup]
+    "SELECT id, username, email, mobile_number FROM admin_users WHERE LOWER(email) = ? OR (mobile_number != '' AND (mobile_number = ? OR REPLACE(mobile_number, '+91', '') = ?))",
+    [normalizedEmail, normalizedPhone || lookup, shortPhone || lookup]
   );
 
   if (admin) {

@@ -123,12 +123,13 @@ export function seedDatabase() {
   const adminExists = queryOne('SELECT id FROM admin_users LIMIT 1');
   if (!adminExists) {
     execute(
-      `INSERT INTO admin_users (username, email, full_name, password_hash, role)
-       VALUES (?, ?, ?, ?, 'super_admin')`,
+      `INSERT INTO admin_users (username, email, full_name, mobile_number, password_hash, role)
+       VALUES (?, ?, ?, ?, ?, 'super_admin')`,
       [
         env.DEFAULT_ADMIN_USERNAME,
         env.DEFAULT_ADMIN_EMAIL,
         'Vijay Event Administrator',
+        env.DEFAULT_ADMIN_MOBILE,
         hashPassword(env.DEFAULT_ADMIN_PASSWORD)
       ]
     );
