@@ -198,4 +198,9 @@ export function runMigrations() {
     CREATE INDEX IF NOT EXISTS idx_bookings_status ON bookings(status);
     CREATE INDEX IF NOT EXISTS idx_gallery_category ON gallery_items(category, media_type);
   `);
+
+  const adminCols = db.prepare('PRAGMA table_info(admin_users)').all().map((c) => c.name);
+  if (!adminCols.includes('mobile_number')) {
+    db.exec("ALTER TABLE admin_users ADD COLUMN mobile_number TEXT NOT NULL DEFAULT ''");
+  }
 }

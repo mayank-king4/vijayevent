@@ -76,14 +76,19 @@ router.get('/me', requireAdmin, (req, res) => {
 });
 
 router.post('/forgot-password', authLimiter, (req, res) => {
-  const { email } = req.body || {};
-  if (!email) {
-    return res.status(400).json({ error: 'Email is required.' });
+  const { identifier, email } = req.body || {};
+  const lookup = String(identifier || email || '').trim();
+  if (!lookup) {
+    return res.status(400).json({ error: 'Registered email or mobile number is required.' });
   }
 
-  const admin = queryOne('SELECT id, username, email FROM admin_users WHERE LOWER(email) = ?', [
-    String(email).trim().toLowerCase()
-  ]);
+  const normalizedEmail = lookup.toLowerCase();
+  const normalizedPhone = lookup.replace(/[^\d+]/g, '');
+
+  const admin = queryOne(
+    'SELECT id, username, email, mobile_number FROM admin_users WHERE LOWER(email) = ? OR (mobile_number != "" AND mobile_number = ?)',
+    [normalizedEmail, normalizedPhone || lookup]
+  );
 
   if (admin) {
     const rawToken = generateToken(24);
@@ -99,21 +104,23 @@ router.post('/forgot-password', authLimiter, (req, res) => {
       adminId: admin.id,
       adminUsername: admin.username,
       action: 'PASSWORD_RESET_REQUESTED',
-      details: 'Reset token generated',
+      details: `Reset token generated for ${lookup}`,
       ipAddress: req.ip
     });
 
-    console.log(`[VIJAY EVENT ADMIN] Password reset token for ${admin.email}: ${rawToken}`);
+    console.log(`[VIJAY EVENT ADMIN] Password reset token for ${admin.email} (${admin.mobile_number || 'no mobile'}): ${rawToken}`);
 
     if (env.NODE_ENV !== 'production') {
       return res.json({
-        message: 'If that email exists, a reset token has been generated.',
+        message: 'If a matching admin email or mobile number exists, a reset token has been generated.',
         devResetToken: rawToken
       });
     }
   }
 
-  return res.json({ message: 'If that email exists, a reset token has been generated.' });
+  return res.json({
+    message: 'If a matching admin email or mobile number exists, a reset token has been generated (check server logs if SMTP/SMS is not configured).'
+  });
 });
 
 router.post('/reset-password', authLimiter, (req, res) => {

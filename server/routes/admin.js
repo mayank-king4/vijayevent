@@ -820,16 +820,17 @@ router.get('/profile', (req, res) => {
 });
 
 router.put('/profile', (req, res) => {
-  const { full_name, email, username } = req.body || {};
+  const { full_name, email, username, mobile_number = '' } = req.body || {};
   if (!full_name || !email || !username) {
     return res.status(400).json({ error: 'Full name, username, and email are required.' });
   }
+  const cleanPhone = String(mobile_number).replace(/[^\d+]/g, '');
   try {
     execute(
-      "UPDATE admin_users SET full_name = ?, email = ?, username = ?, updated_at = datetime('now') WHERE id = ?",
-      [String(full_name).trim(), String(email).trim().toLowerCase(), String(username).trim(), req.admin.id]
+      "UPDATE admin_users SET full_name = ?, email = ?, username = ?, mobile_number = ?, updated_at = datetime('now') WHERE id = ?",
+      [String(full_name).trim(), String(email).trim().toLowerCase(), String(username).trim(), cleanPhone, req.admin.id]
     );
-    const updated = queryOne('SELECT id, username, email, full_name, role, last_login FROM admin_users WHERE id = ?', [req.admin.id]);
+    const updated = queryOne('SELECT id, username, email, full_name, mobile_number, role, last_login FROM admin_users WHERE id = ?', [req.admin.id]);
     logActivity({ adminId: req.admin.id, adminUsername: updated.username, action: 'PROFILE_UPDATED', entityType: 'admin_users', entityId: req.admin.id, details: 'Updated admin profile', ipAddress: req.ip });
     res.json({ ok: true, profile: updated });
   } catch (err) {

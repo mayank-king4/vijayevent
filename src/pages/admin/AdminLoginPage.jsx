@@ -42,7 +42,7 @@ export default function AdminLoginPage({ onLoginSuccess }) {
       const res = await fetch('/api/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email })
+        body: JSON.stringify({ identifier: email })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Request failed');
@@ -169,14 +169,14 @@ export default function AdminLoginPage({ onLoginSuccess }) {
           <form onSubmit={handleForgot} className="space-y-4">
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                Admin Email
+                Registered Email or Mobile Number
               </label>
               <input
-                type="email"
+                type="text"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@vijayevent.in"
+                placeholder="admin@vijayevent.in or +9198XXXXXXXX"
                 className="w-full px-3.5 py-2.5 border border-slate-300 text-sm"
               />
             </div>

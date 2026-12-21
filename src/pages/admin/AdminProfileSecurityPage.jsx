@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Save, ShieldCheck, KeyRound } from 'lucide-react';
 
 export default function AdminProfileSecurityPage({ mode = 'profile', onProfileUpdate }) {
-  const [profile, setProfile] = useState({ full_name: '', username: '', email: '' });
+  const [profile, setProfile] = useState({ full_name: '', username: '', email: '', mobile_number: '' });
   const [passwords, setPasswords] = useState({ currentPassword: '', newPassword: '' });
   const [logs, setLogs] = useState([]);
   const [notice, setNotice] = useState('');
@@ -66,8 +66,12 @@ export default function AdminProfileSecurityPage({ mode = 'profile', onProfileUp
             <input type="text" required value={profile.username} onChange={(e) => setProfile({ ...profile, username: e.target.value })} className="w-full px-3 py-2 border border-slate-300 text-sm" />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase text-slate-600 mb-1">Email</label>
+            <label className="block text-xs font-semibold uppercase text-slate-600 mb-1">Email (for Forgot Password)</label>
             <input type="email" required value={profile.email} onChange={(e) => setProfile({ ...profile, email: e.target.value })} className="w-full px-3 py-2 border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold uppercase text-slate-600 mb-1">Recovery Mobile Number (for Forgot Password)</label>
+            <input type="tel" value={profile.mobile_number || ''} onChange={(e) => setProfile({ ...profile, mobile_number: e.target.value })} placeholder="+91 98XXXXXXXX" className="w-full px-3 py-2 border border-slate-300 text-sm" />
           </div>
           <button type="submit" className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#111215] text-white text-xs font-semibold uppercase">
             <Save className="w-4 h-4" /><span>Save Profile</span>

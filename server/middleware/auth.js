@@ -31,7 +31,7 @@ export function requireAdmin(req, res, next) {
   try {
     const payload = jwt.verify(token, env.JWT_SECRET);
     const admin = queryOne(
-      'SELECT id, username, email, full_name, role, last_login FROM admin_users WHERE id = ?',
+      'SELECT id, username, email, full_name, mobile_number, role, last_login FROM admin_users WHERE id = ?',
       [payload.id]
     );
     if (!admin) {
