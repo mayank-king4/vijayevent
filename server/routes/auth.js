@@ -86,7 +86,7 @@ router.post('/forgot-password', authLimiter, (req, res) => {
   const normalizedPhone = lookup.replace(/[^\d+]/g, '');
 
   const admin = queryOne(
-    'SELECT id, username, email, mobile_number FROM admin_users WHERE LOWER(email) = ? OR (mobile_number != "" AND mobile_number = ?)',
+    "SELECT id, username, email, mobile_number FROM admin_users WHERE LOWER(email) = ? OR (mobile_number != '' AND mobile_number = ?)",
     [normalizedEmail, normalizedPhone || lookup]
   );
 
