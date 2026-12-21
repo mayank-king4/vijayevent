@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+:root {
+  --ve-primary: #18181B;
+  --ve-accent: #C9A24D;
+  --ve-bg: #FAF7F2;
+  --ve-surface: #FFFFFF;
+  --ve-text: #1E1D1B;
+  --ve-heading-font: 'Cormorant Garamond', Georgia, serif;
+  --ve-body-font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ve-bg);
+  color: var(--ve-text);
+  font-family: var(--ve-body-font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--ve-heading-font);
+}
+
+.font-sans-ui {
+  font-family: var(--ve-body-font);
+}
