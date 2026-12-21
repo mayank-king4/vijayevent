@@ -66,7 +66,7 @@ function injectSeoMeta(html, reqPath) {
     if (row) seoGlobal = JSON.parse(row.value_json);
   } catch {}
 
-  const title = page?.seo_title || seoGlobal.siteTitle || 'VIJAY EVENT | Wedding Entries & Event Effects';
+  const title = page?.seo_title || seoGlobal.siteTitle || 'VIJAY EVENT';
   const desc = page?.seo_description || seoGlobal.metaDescription || 'VIJAY EVENT — Wedding grand entries and special effects across Rajasthan.';
   const ogImg = page?.og_image || seoGlobal.ogImage || '/uploads/placeholders/hero-grand-entry.svg';
 

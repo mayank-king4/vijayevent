@@ -239,7 +239,7 @@ export function seedDatabase() {
       {
         slug: 'home',
         title: 'Home',
-        seo_title: 'VIJAY EVENT | Make Every Entry A Grand Celebration',
+        seo_title: 'VIJAY EVENT',
         seo_description: 'Creating unforgettable wedding entries and spectacular event experiences across Rajasthan with extraordinary effects.'
       },
       {
